@@ -1,6 +1,12 @@
 /* Portada de temporada, filtros, cotizador y enlaces de WhatsApp */
 (() => {
   const $ = (s) => document.querySelector(s);
+
+  // En la página publicada, la dirección queda como /inicio en lugar de /inicio.html
+  const local = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);
+  if (!local && location.pathname.endsWith('/inicio.html')) {
+    history.replaceState(null, '', location.pathname.slice(0, -5) + location.search + location.hash);
+  }
   const enlace = (texto) => `https://wa.me/${NUVORA.whatsapp}?text=${encodeURIComponent(texto)}`;
   const abrir = (texto) => window.open(enlace(texto), '_blank', 'noopener');
 
