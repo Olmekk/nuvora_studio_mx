@@ -4,7 +4,7 @@
    ============================================================ */
 const NUVORA = {
   // Número de WhatsApp: código de país y número, sin espacios ni signos
-  whatsapp: '5213321542684',
+  whatsapp: '5213317551164',
   instagram: 'https://www.instagram.com/nuvora.studio.mx/',
 
   // Muestra en la portada los botones para ver cada temporada.
