@@ -3,7 +3,7 @@
 .cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.75rem; }
 
 /* ---------- Carrusel ---------- */
-.hero { position: relative; display: grid; aspect-ratio: 1800 / 820; min-height: 30rem; max-height: calc(100svh - 4.25rem); overflow: hidden; background: var(--beige); border-bottom: 1px solid var(--linea); }
+.hero { position: relative; display: grid; aspect-ratio: 1800 / 860; min-height: 30rem; max-height: calc(100svh - 4.25rem); overflow: hidden; background: var(--beige); border-bottom: 1px solid var(--linea); }
 .diapositivas, .diapositiva { position: absolute; inset: 0; }
 .diapositiva { opacity: 0; transition: opacity 1s ease; }
 .diapositiva.activa { opacity: 1; }
@@ -59,6 +59,8 @@ label.archivo svg { flex: none; width: 1.35rem; height: 1.35rem; }
 label.archivo:hover, #nfc-logo:focus-visible + * { border-color: var(--borgona); }
 .archivo.listo { border-color: var(--borgona); color: var(--borgona); }
 .nota { margin-top: -.6rem; color: var(--gris-texto); font-size: .9rem; }
+.falta-logo { display: grid; gap: .8rem; padding: 1rem 1.1rem; background: var(--beige); border-left: 3px solid var(--borgona); }
+.falta-logo .boton-claro { justify-self: start; background: var(--blanco); border: 1px solid var(--borgona); }
 
 /* ---------- Catálogo ---------- */
 .filtros { display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -154,7 +156,9 @@ label.archivo:hover, #nfc-logo:focus-visible + * { border-color: var(--borgona);
   .diapositiva img { object-position: 78% 60%; }
   .hero-texto { padding: 2rem var(--orilla) 2.5rem; }
   .hero h1 { margin-top: 1rem; }
-  .hero-control { top: calc(100vw * .75 - 3.5rem); bottom: auto; }
+  /* En celular los controles van debajo de la foto para no tapar la pieza */
+  .hero-control { position: static; order: 1; justify-content: flex-end; padding: .3rem var(--orilla) 0; background: none; }
+  .hero-texto { order: 2; padding-top: 1rem; }
   .colecciones { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
   .personaliza { grid-template-columns: 1fr; }
   .personaliza-foto { min-height: 0; aspect-ratio: 1.1; }

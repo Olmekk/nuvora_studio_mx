@@ -215,7 +215,9 @@
   document.querySelectorAll('.contador button').forEach((b) => b.addEventListener('click', () => ajustar(+cantidad.value + +b.dataset.paso)));
   cantidad.addEventListener('change', () => ajustar(+cantidad.value));
   $('#nfc-logo').addEventListener('change', (e) => {
-    nfc.archivo = e.target.files[0]?.name || '';
+    nfc.file = e.target.files[0] || null;
+    nfc.archivo = nfc.file?.name || '';
+    $('#falta-logo').hidden = true;
     $('#logo-nombre').textContent = nfc.archivo || 'Subir archivo';
     $('.archivo').classList.toggle('listo', !!nfc.archivo);
   });
@@ -229,7 +231,22 @@
       `Cantidad: ${cantidad.value}.`,
       nfc.archivo ? `Logotipo: te lo mando en este chat (${nfc.archivo}).` : 'Logotipo: te lo mando en este chat.',
     ].join('\n'));
+    // WhatsApp solo recibe texto desde un enlace: se ofrece un segundo paso para mandar el archivo
+    if (!nfc.file) return;
+    const compartible = navigator.canShare?.({ files: [nfc.file] });
+    $('#enviar-logo').hidden = !compartible;
+    $('#falta-logo-texto').textContent = compartible
+      ? 'WhatsApp no deja adjuntar archivos desde una página. Toca el botón, elige WhatsApp y el chat de Nuvora.'
+      : 'WhatsApp no deja adjuntar archivos desde una página: arrastra el archivo al chat que se abrió o usa el clip para adjuntarlo.';
+    $('#falta-logo').hidden = false;
   });
+  $('#enviar-logo').addEventListener('click', async () => {
+    try {
+      await navigator.share({ files: [nfc.file], title: 'Mi logotipo para Nuvora' });
+      $('#falta-logo').hidden = true;
+    } catch { /* la persona cerró la ventana de compartir */ }
+  });
+
   const boton360 = $('#boton-360');
   boton360.addEventListener('click', async () => {
     const activo = boton360.getAttribute('aria-pressed') !== 'true';
