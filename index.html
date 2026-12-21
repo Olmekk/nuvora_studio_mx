@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-temporada="navidad">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuvora | Impresión 3D y diseño personalizado en Guadalajara</title>
+  <meta name="description" content="Letras con ojitos, llaveros con nombre, recuerdos y piezas sobre pedido, impresas en 3D en Guadalajara. Mayoreo y menudeo. Cotiza por WhatsApp.">
+  <meta property="og:title" content="Nuvora | Impresión 3D en Guadalajara">
+  <meta property="og:description" content="Letras con ojitos, llaveros con nombre, recuerdos y piezas sobre pedido. Cotiza por WhatsApp.">
+  <!-- Al publicar, pon aquí la dirección completa: https://tu-dominio/img/compartir.jpg -->
+  <meta property="og:image" content="img/compartir.jpg">
+  <link rel="icon" type="image/svg+xml" href="img/icono.svg">
+  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <a class="logo" href="index.html" aria-label="Nuvora, inicio">
+      <svg class="logo-marca" viewBox="295 130 655 705" aria-hidden="true"><path d="M657 138 660 432C690 448 715 475 737 503L863 678 645 748C690 716 730 680 754 640L652 503 648 560C646 595 645 620 638 645L614 704 553 826 597 522 574 490C582 466 596 444 618 429L603 333 588 320Z"/><path d="M593 371 546 382C532 387 526 396 518 410 490 470 468 530 432 585 408 622 365 658 304 691L549 678 553 628H475C503 594 522 560 540 518Z"/><path d="M682 305 940 247 757 440 756 496 702 432 779 334 682 339Z"/></svg><svg class="logo-texto" viewBox="112 852 1070 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="18"><path d="M127 939V869L233 929V859"/><path d="M311 860V902Q311 930 339 930H384Q412 930 412 902V860"/><path d="M478 860 538 930 598 860" stroke-linejoin="round"/><rect x="666" y="869" width="124" height="61" rx="29"/><path d="M858 869H956Q979 869 979 886T956 903H914L984 934"/><path d="M868 888V939"/><path d="M1048 939 1111 869 1174 939" stroke-linejoin="round"/></g></svg>
+    </a>
+    <button id="boton-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#promociones">Promociones</a>
+      <a href="#disenos">Diseños</a>
+      <a href="#mayoreo">Mayoreo</a>
+      <a href="#cotizar">Cómo pedir</a>
+    </nav>
+    <a class="boton boton-guinda" data-whatsapp="Hola, Nuvora. Vi su página y quiero hacer un pedido." href="#cotizar">WhatsApp</a>
+  </header>
+
+  <main id="principal">
+
+    <!-- Portada: los textos de cada temporada están en js/config.js -->
+    <section class="portada" id="portada">
+      <div class="portada-texto">
+        <h1 id="portada-titulo">Esta Navidad, regala su nombre</h1>
+        <p id="portada-promo">El gorrito va de regalo en nombres de 5 letras o más.</p>
+      </div>
+      <form class="armador" id="armador">
+        <label for="nombre">Escribe un nombre</label>
+        <input id="nombre" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" value="SOFÍA">
+        <fieldset class="colores">
+          <legend class="oculto">Color de las letras</legend>
+          <div id="colores"></div>
+        </fieldset>
+        <button class="boton">Cotizar este nombre</button>
+      </form>
+      <div class="cama" id="cama" role="img" aria-label="Vista 3D del nombre con ojitos"></div>
+      <div class="temporadas" id="temporadas" role="group" aria-label="Ver la portada de otra temporada" hidden></div>
+    </section>
+
+    <!-- Promociones: data-hasta oculta el anuncio después de esa fecha -->
+    <section class="seccion" id="promociones">
+      <h2>Promociones de temporada</h2>
+      <div class="anuncios">
+        <article class="anuncio anuncio-esferas" data-hasta="2026-12-25">
+          <img src="img/promo-esferas.webp" alt="Tres esferas de Navidad con los nombres Ana, Diego y Lupita" width="1300" height="1127">
+          <div>
+            <h3>Una esfera para cada quien</h3>
+            <p>Lleva 4 esferas con nombre y la quinta va por nuestra cuenta.</p>
+            <a class="boton" data-whatsapp="Hola, Nuvora. Quiero la promoción de esferas con nombre: 4 y la quinta de regalo." href="#cotizar">Pedir esferas</a>
+          </div>
+        </article>
+        <article class="anuncio anuncio-reyes" data-hasta="2027-01-06">
+          <div>
+            <h3>Ya vienen los Reyes</h3>
+            <p>Letras con corona para poner junto al zapato.</p>
+            <a class="boton" data-whatsapp="Hola, Nuvora. Quiero letras con corona para Día de Reyes." href="#cotizar">Apartar las mías</a>
+          </div>
+          <img src="img/promo-reyes.webp" alt="Letras M, G y B con ojos saltones y coronas doradas" width="1000" height="667" loading="lazy">
+        </article>
+        <article class="anuncio anuncio-recuerdos">
+          <div>
+            <h3>Recuerdos que sí se quedan</h3>
+            <p>Bodas, bautizos y XV años. La muestra va gratis desde 30 piezas.</p>
+            <a class="boton" data-whatsapp="Hola, Nuvora. Quiero cotizar recuerdos para un evento." href="#cotizar">Cotizar mi evento</a>
+          </div>
+          <img src="img/promo-recuerdos.webp" alt="Llaveros blancos de corazón con las iniciales A y M" width="1000" height="917" loading="lazy">
+        </article>
+      </div>
+    </section>
+
+    <!-- Diseños: para agregar uno, copia un <li> completo -->
+    <section class="seccion" id="disenos">
+      <div class="disenos-cabeza">
+        <h2>Diseños listos para hacerlos tuyos</h2>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar diseños">
+          <button type="button" data-filtro="" aria-pressed="true">Todos</button>
+          <button type="button" data-filtro="nombre" aria-pressed="false">Con nombre o letra</button>
+          <button type="button" data-filtro="negocio" aria-pressed="false">Para tu negocio</button>
+          <button type="button" data-filtro="evento" aria-pressed="false">Para eventos</button>
+        </div>
+      </div>
+      <ul class="piezas" id="piezas">
+        <li class="pieza pieza-letras" data-tipo="nombre">
+          <div class="pieza-foto"><img src="img/letras.webp" alt="Cuatro letras de colores con ojos saltones: A, B, C y P" width="800" height="800" loading="lazy"></div>
+          <h3>Letras con ojitos</h3>
+          <p>El abecedario completo. Tú eliges letra, color y mirada.</p>
+          <a data-whatsapp="Hola, Nuvora. Me interesan las letras con ojitos." href="#cotizar">Cotizar<span class="oculto"> Letras con ojitos</span></a>
+        </li>
+        <li class="pieza pieza-osito" data-tipo="nombre">
+          <div class="pieza-foto"><img src="img/osito.webp" alt="Osito azul con la letra M en la panza" width="800" height="800" loading="lazy"></div>
+          <h3>Osito con inicial</h3>
+          <p>Un muñeco con la letra que quieras en la panza.</p>
+          <a data-whatsapp="Hola, Nuvora. Me interesa el osito con inicial." href="#cotizar">Cotizar<span class="oculto"> Osito con inicial</span></a>
+        </li>
+        <li class="pieza pieza-vasito" data-tipo="negocio">
+          <div class="pieza-foto"><img src="img/vasito.webp" alt="Llavero en forma de vaso de café con el texto Tu marca" width="800" height="800" loading="lazy"></div>
+          <h3>Llavero vasito de café</h3>
+          <p>Con el nombre de tu cafetería o negocio en la funda.</p>
+          <a data-whatsapp="Hola, Nuvora. Me interesa el llavero de vasito de café con mi marca." href="#cotizar">Cotizar<span class="oculto"> Llavero vasito de café</span></a>
+        </li>
+        <li class="pieza pieza-playera" data-tipo="nombre negocio">
+          <div class="pieza-foto"><img src="img/playera.webp" alt="Llavero de playera azul con el nombre Sofía y el número 10" width="800" height="800" loading="lazy"></div>
+          <h3>Llavero playera</h3>
+          <p>Con nombre, número y los colores de tu equipo.</p>
+          <a data-whatsapp="Hola, Nuvora. Me interesa el llavero de playera con nombre y número." href="#cotizar">Cotizar<span class="oculto"> Llavero playera</span></a>
+        </li>
+        <li class="pieza pieza-letrero" data-tipo="nombre negocio">
+          <div class="pieza-foto"><img src="img/letrero.webp" alt="Letrero morado con el nombre Mateo sobre una base blanca" width="800" height="800" loading="lazy"></div>
+          <h3>Letrero de escritorio</h3>
+          <p>Un nombre de pie, con base, para el cuarto o la oficina.</p>
+          <a data-whatsapp="Hola, Nuvora. Me interesa un letrero de escritorio con nombre." href="#cotizar">Cotizar<span class="oculto"> Letrero de escritorio</span></a>
+        </li>
+        <li class="pieza pieza-corazon" data-tipo="evento">
+          <div class="pieza-foto"><img src="img/corazon.webp" alt="Llavero de corazón con las iniciales A y M" width="800" height="800" loading="lazy"></div>
+          <h3>Corazón con iniciales</h3>
+          <p>Recuerdo para bodas, aniversarios y XV años.</p>
+          <a data-whatsapp="Hola, Nuvora. Me interesan los corazones con iniciales para un evento." href="#cotizar">Cotizar<span class="oculto"> Corazón con iniciales</span></a>
+        </li>
+        <li class="pieza pieza-esfera" data-tipo="nombre evento">
+          <div class="pieza-foto"><img src="img/esfera.webp" alt="Esfera roja de Navidad con el nombre Emma" width="800" height="800" loading="lazy"></div>
+          <h3>Esfera con nombre</h3>
+          <p>Para el árbol, con el nombre en relieve.</p>
+          <a data-whatsapp="Hola, Nuvora. Me interesa la esfera con nombre." href="#cotizar">Cotizar<span class="oculto"> Esfera con nombre</span></a>
+        </li>
+        <li class="pieza pieza-placa" data-tipo="nombre evento">
+          <div class="pieza-foto"><img src="img/placa.webp" alt="Llavero verde con el nombre Luca" width="800" height="800" loading="lazy"></div>
+          <h3>Llavero con nombre</h3>
+          <p>Para mochilas, llaves o la correa de tu mascota.</p>
+          <a data-whatsapp="Hola, Nuvora. Me interesa el llavero con nombre." href="#cotizar">Cotizar<span class="oculto"> Llavero con nombre</span></a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mayoreo" id="mayoreo">
+      <div class="mayoreo-texto">
+        <h2>De una pieza a toda la mesa</h2>
+        <p>Llaveros con tu marca, playeras para el equipo completo o recuerdos para todos tus invitados. Dinos cuántas piezas necesitas y te damos precio de mayoreo.</p>
+        <a class="boton boton-guinda" data-whatsapp="Hola, Nuvora. Quiero cotizar un pedido de mayoreo." href="#cotizar">Cotizar mayoreo</a>
+      </div>
+      <img src="img/mayoreo.webp" alt="Filas de llaveros de vasito de café con distintas marcas" width="1600" height="978" loading="lazy">
+    </section>
+
+    <section class="seccion pedido" id="cotizar">
+      <div>
+        <h2>¿Traes otra idea? También la hacemos</h2>
+        <ol class="pasos">
+          <li><strong>Cuéntanos qué quieres.</strong> Una foto, un dibujo o una descripción bastan.</li>
+          <li><strong>Preparamos el diseño.</strong> Te decimos precio y tiempo de entrega.</li>
+          <li><strong>Lo apruebas y lo imprimimos.</strong> Capa por capa, en el color que elegiste.</li>
+          <li><strong>Recibes tu pedido.</strong> Acordamos la entrega por WhatsApp.</li>
+        </ol>
+      </div>
+      <form class="cotizador" id="cotizador">
+        <div class="campo">
+          <label for="c-pieza">¿Qué necesitas?</label>
+          <select id="c-pieza">
+              <option>Una idea nueva</option>
+              <option>Letras con ojitos</option>
+              <option>Osito con inicial</option>
+              <option>Llavero vasito de café</option>
+              <option>Llavero playera</option>
+              <option>Letrero de escritorio</option>
+              <option>Corazón con iniciales</option>
+              <option>Esfera con nombre</option>
+              <option>Llavero con nombre</option>
+          </select>
+        </div>
+        <div class="campo campo-corto">
+          <label for="c-cantidad">Piezas</label>
+          <input id="c-cantidad" type="number" min="1" step="1" value="1" inputmode="numeric">
+        </div>
+        <div class="campo campo-corto">
+          <label for="c-fecha">¿Para cuándo?</label>
+          <input id="c-fecha" type="date">
+        </div>
+        <div class="campo">
+          <label for="c-detalles">Nombre, colores o detalles</label>
+          <textarea id="c-detalles" rows="3" placeholder="Ejemplo: 25 llaveros con el logo de mi cafetería, en café y blanco"></textarea>
+        </div>
+        <div class="mensaje">
+          <p class="mensaje-titulo">Así llegará tu mensaje</p>
+          <p id="mensaje" class="mensaje-texto"></p>
+        </div>
+        <button class="boton boton-guinda">Enviar por WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span class="logo"><svg class="logo-marca" viewBox="295 130 655 705" aria-hidden="true"><path d="M657 138 660 432C690 448 715 475 737 503L863 678 645 748C690 716 730 680 754 640L652 503 648 560C646 595 645 620 638 645L614 704 553 826 597 522 574 490C582 466 596 444 618 429L603 333 588 320Z"/><path d="M593 371 546 382C532 387 526 396 518 410 490 470 468 530 432 585 408 622 365 658 304 691L549 678 553 628H475C503 594 522 560 540 518Z"/><path d="M682 305 940 247 757 440 756 496 702 432 779 334 682 339Z"/></svg><svg class="logo-texto" viewBox="112 852 1070 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="18"><path d="M127 939V869L233 929V859"/><path d="M311 860V902Q311 930 339 930H384Q412 930 412 902V860"/><path d="M478 860 538 930 598 860" stroke-linejoin="round"/><rect x="666" y="869" width="124" height="61" rx="29"/><path d="M858 869H956Q979 869 979 886T956 903H914L984 934"/><path d="M868 888V939"/><path d="M1048 939 1111 869 1174 939" stroke-linejoin="round"/></g></svg></span>
+    <p>Impresión 3D y diseño personalizado. Guadalajara, Jalisco.</p>
+    <nav aria-label="Contacto">
+      <a data-whatsapp="Hola, Nuvora. Vi su página y quiero hacer un pedido." href="#cotizar">WhatsApp 33 2154 2684</a>
+      <a data-instagram href="https://www.instagram.com/nuvora.studio.mx/" target="_blank" rel="noopener">Instagram @nuvora.studio.mx</a>
+    </nav>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/inicio.js"></script>
+  <script type="module" src="js/portada3d.js"></script>
+</body>
+</html>

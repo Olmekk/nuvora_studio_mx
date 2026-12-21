@@ -1,0 +1,127 @@
+/* Portada de temporada, filtros, cotizador y enlaces de WhatsApp */
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const enlace = (texto) => `https://wa.me/${NUVORA.whatsapp}?text=${encodeURIComponent(texto)}`;
+  const abrir = (texto) => window.open(enlace(texto), '_blank', 'noopener');
+
+  document.querySelectorAll('[data-whatsapp]').forEach((a) => {
+    a.href = enlace(a.dataset.whatsapp);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+  document.querySelectorAll('[data-instagram]').forEach((a) => { a.href = NUVORA.instagram; });
+
+  // Menú en celular
+  const boton = $('#boton-menu'), menu = $('#menu');
+  const alternar = (abierto) => { menu.classList.toggle('abierto', abierto); boton.setAttribute('aria-expanded', abierto); };
+  boton.addEventListener('click', () => alternar(!menu.classList.contains('abierto')));
+  menu.addEventListener('click', (e) => e.target.closest('a') && alternar(false));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && alternar(false));
+
+  // Fecha de hoy
+  const hoy = new Date();
+  const dos = (n) => String(n).padStart(2, '0');
+  const mesDia = `${dos(hoy.getMonth() + 1)}-${dos(hoy.getDate())}`;
+  const fecha = `${hoy.getFullYear()}-${mesDia}`;
+
+  // Anuncios vencidos
+  document.querySelectorAll('.anuncio[data-hasta]').forEach((a) => { if (fecha > a.dataset.hasta) a.remove(); });
+
+  // Temporada
+  const activa = NUVORA.temporadas.find(({ desde, hasta }) => desde && hasta && (desde <= hasta
+    ? mesDia >= desde && mesDia <= hasta
+    : mesDia >= desde || mesDia <= hasta)) || NUVORA.temporadas.at(-1);
+  const nombre = $('#nombre');
+  const estado = { temporada: activa, texto: '', color: NUVORA.colores[0] };
+  const avisar = () => document.dispatchEvent(new CustomEvent('nuvora:nombre', { detail: estado }));
+  window.nuvoraEstado = estado;
+
+  const limpiar = (t) => t.toLocaleUpperCase('es-MX').replace(/[^A-ZÑÁÉÍÓÚÜ0-9&! ]/g, '').slice(0, 10);
+
+  function ponerTemporada(t) {
+    estado.temporada = t;
+    document.documentElement.dataset.temporada = t.id;
+    $('#portada-titulo').textContent = t.titulo;
+    $('#portada-promo').textContent = t.promo;
+    nombre.value = estado.texto = t.palabra;
+    document.querySelectorAll('#temporadas button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === t.id));
+    avisar();
+  }
+
+  if (NUVORA.mostrarTemporadas) {
+    const caja = $('#temporadas');
+    caja.hidden = false;
+    NUVORA.temporadas.forEach((t) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.id = t.id;
+      b.textContent = t.nombre;
+      b.addEventListener('click', () => ponerTemporada(t));
+      caja.append(b);
+    });
+  }
+
+  NUVORA.colores.forEach((c, i) => {
+    const l = document.createElement('label');
+    l.className = 'color';
+    l.title = c.nombre;
+    const r = document.createElement('input');
+    r.type = 'radio';
+    r.name = 'color';
+    r.checked = i === 0;
+    r.setAttribute('aria-label', c.nombre);
+    r.addEventListener('change', () => { estado.color = c; avisar(); });
+    const s = document.createElement('span');
+    s.style.setProperty('--c', c.valor || 'conic-gradient(#e01b30 0 17%, #f7c31c 0 34%, #22a35a 0 50%, #5cbfe6 0 67%, #8b5bd0 0 84%, #f3a0c6 0)');
+    l.append(r, s);
+    $('#colores').append(l);
+  });
+
+  nombre.addEventListener('focus', () => nombre.select());
+  nombre.addEventListener('input', () => {
+    const limpio = limpiar(nombre.value);
+    if (nombre.value !== limpio) nombre.value = limpio;
+    estado.texto = limpio;
+    avisar();
+  });
+  $('#armador').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = estado.texto.trim();
+    if (!t) { nombre.focus(); return; }
+    // Cada elemento es un renglón; '' deja un renglón vacío
+    const lineas = [
+      `Hola, Nuvora, quiero cotizar el nombre "${t}" en letras 3D con ojitos.`,
+      '',
+      `Color: ${estado.color.nombre.toLowerCase()}.`,
+    ];
+    if (estado.temporada.accesorio) lineas.push(`Tema: ${estado.temporada.nombre}.`);
+    abrir(lineas.join('\n'));
+  });
+  ponerTemporada(activa);
+
+  // Filtros
+  $('#filtros').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    document.querySelectorAll('#filtros button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.pieza').forEach((p) => { p.hidden = !!b.dataset.filtro && !p.dataset.tipo.split(' ').includes(b.dataset.filtro); });
+  });
+
+  // Cotizador
+  const f = { pieza: $('#c-pieza'), cantidad: $('#c-cantidad'), fecha: $('#c-fecha'), detalles: $('#c-detalles') };
+  f.fecha.min = fecha;
+  const redactar = () => {
+    const n = Math.max(1, parseInt(f.cantidad.value, 10) || 1);
+    const lineas = [`Hola, Nuvora, quiero cotizar: ${f.pieza.value.toLowerCase()}.`, '', `Piezas: ${n}`];
+    if (f.fecha.value) {
+      const [a, m, d] = f.fecha.value.split('-').map(Number);
+      lineas.push(`Para: ${new Date(a, m - 1, d).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}`);
+    }
+    if (f.detalles.value.trim()) lineas.push(`Detalles: ${f.detalles.value.trim()}`);
+    return lineas.join('\n');
+  };
+  const pintar = () => { $('#mensaje').textContent = redactar(); };
+  $('#cotizador').addEventListener('input', pintar);
+  $('#cotizador').addEventListener('submit', (e) => { e.preventDefault(); abrir(redactar()); });
+  pintar();
+})();
