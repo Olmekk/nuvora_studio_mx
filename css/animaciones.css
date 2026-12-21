@@ -13,7 +13,7 @@
 .imprime { position: relative; }
 .imprime img { clip-path: inset(100% -10% 0 -10%); }
 .imprime.visto img { clip-path: inset(-10% -10% 0 -10%); transition: clip-path 1.15s var(--suave) calc(var(--orden, 0) * 110ms); }
-.imprime::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; opacity: 0; pointer-events: none; }
+.imprime::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 2px; background: #faf9f6; opacity: 0; pointer-events: none; }
 .imprime.visto::after { animation: capa 1.15s var(--suave) calc(var(--orden, 0) * 110ms) both; }
 @keyframes capa { 0% { bottom: 0; opacity: 0; } 12%, 70% { opacity: .85; } 100% { bottom: 100%; opacity: 0; } }
 
@@ -43,6 +43,10 @@
   .palabra > span { display: inline-block; transform: translateY(115%); transition: transform .75s var(--suave); transition-delay: calc(var(--n) * 55ms); }
   .visto .palabra > span, .palabras.visto .palabra > span { transform: none; }
 
+  /* ---------- Carrusel: la foto activa se acerca muy despacio ---------- */
+  .diapositiva.activa img { animation: acercar 7s ease-out both; }
+  @keyframes acercar { from { scale: 1.035; } }
+
   /* ---------- Esferas: se mecen colgadas de su hilo ---------- */
   .colgantes img { transform-origin: var(--x) 0; animation: mecer var(--t) ease-in-out infinite alternate; animation-play-state: paused; }
   .colgantes.en-vista img { animation-play-state: running; }
@@ -57,7 +61,7 @@
   @keyframes brinco2 { 0%, 100% { transform: none; } 18% { transform: scale(1.04, .94); } 48% { transform: translateY(-9%) scale(.98, 1.03); } 78% { transform: scale(1.03, .96); } }
 
   .logo-marca { transition: rotate .6s var(--rebote); }
-  a.logo:hover .logo-marca { rotate: -12deg; }
+  a.logo:hover .logo-marca { rotate: -10deg; }
 
   /* ---------- Mensaje de WhatsApp: late cuando cambia ---------- */
   .mensaje-texto.late { animation: late .35s var(--rebote); }

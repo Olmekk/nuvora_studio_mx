@@ -28,8 +28,8 @@
     });
   }, { threshold: 0.25 });
 
-  document.querySelectorAll('main h2, .anuncio h3').forEach((t) => { separar(t); alVer.observe(t); });
-  document.querySelectorAll('.pieza-foto, .anuncio-foto, .mayoreo-foto').forEach((f) => { f.classList.add('imprime'); alVer.observe(f); });
+  document.querySelectorAll('.hero h1, main h2, .anuncio h3').forEach((t) => { separar(t); alVer.observe(t); });
+  document.querySelectorAll('.pieza-foto, .coleccion-foto, .anuncio-foto, .mayoreo-foto').forEach((f) => { f.classList.add('imprime'); alVer.observe(f); });
 
   // Las piezas de una misma fila salen una tras otra
   const ordenar = () => {
@@ -49,7 +49,7 @@
   });
 
   // Título de la portada, también al cambiar de temporada
-  const portada = document.querySelector('#portada'), titulo = document.querySelector('#portada-titulo');
+  const portada = document.querySelector('#nombres'), titulo = document.querySelector('#portada-titulo');
   const presentar = () => {
     separar(titulo);
     titulo.classList.remove('visto');
@@ -60,7 +60,11 @@
   let temporada = '';
   const revisar = () => {
     const id = document.documentElement.dataset.temporada;
-    if (id !== temporada) { temporada = id; presentar(); }
+    if (id === temporada) return;
+    // La primera vez el título se anima al llegar a la sección
+    const primera = !temporada;
+    temporada = id;
+    if (!primera) presentar();
   };
   document.addEventListener('nuvora:nombre', revisar);
   revisar();

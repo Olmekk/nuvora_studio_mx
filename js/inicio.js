@@ -1,4 +1,4 @@
-/* Portada de temporada, filtros, cotizador y enlaces de WhatsApp */
+/* Carrusel, colecciones, llavero NFC, nombres en 3D, catálogo, cotizador y enlaces de WhatsApp */
 (() => {
   const $ = (s) => document.querySelector(s);
 
@@ -124,19 +124,129 @@
   });
   ponerTemporada(activa, nombreAlAzar());
 
-  // Filtros
-  $('#filtros').addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    const filtrar = () => {
-      document.querySelectorAll('#filtros button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-      document.querySelectorAll('.pieza').forEach((p) => { p.hidden = !!b.dataset.filtro && !p.dataset.tipo.split(' ').includes(b.dataset.filtro); });
+  // Catálogo: filtrar por colección
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function filtrar(valor, animar = true) {
+    const aplicar = () => {
+      document.querySelectorAll('#filtros button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.filtro === valor));
+      document.querySelectorAll('.pieza').forEach((p) => { p.hidden = !!valor && p.dataset.coleccion !== valor; });
     };
     // En navegadores recientes las piezas se deslizan a su nuevo lugar
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { filtrar(); return; }
+    if (!animar || !document.startViewTransition || reducido) { aplicar(); return; }
     const piezas = document.querySelectorAll('.pieza');
     piezas.forEach((p, i) => { p.style.viewTransitionName = `pieza-${i}`; });
-    document.startViewTransition(filtrar).finished.finally(() => piezas.forEach((p) => { p.style.viewTransitionName = ''; }));
+    document.startViewTransition(aplicar).finished.finally(() => piezas.forEach((p) => { p.style.viewTransitionName = ''; }));
+  }
+  $('#filtros').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) filtrar(b.dataset.filtro);
+  });
+  // Las fotos de colecciones abren el catálogo ya filtrado
+  document.querySelectorAll('[data-ver]').forEach((a) => a.addEventListener('click', () => filtrar(a.dataset.ver, false)));
+
+  // Carrusel de la portada
+  const diapositivas = [...document.querySelectorAll('.diapositiva')];
+  const hero = $('.hero');
+  let actual = 0, reloj = 0;
+  function mostrar(n) {
+    actual = (n + diapositivas.length) % diapositivas.length;
+    diapositivas.forEach((d, i) => {
+      d.classList.toggle('activa', i === actual);
+      d.setAttribute('aria-hidden', i !== actual);
+      if (Math.abs(i - actual) <= 1) d.querySelector('img').loading = 'eager';
+    });
+    $('#hero-numero').textContent = `${dos(actual + 1)} / ${dos(diapositivas.length)}`;
+    $('#hero-nombre').textContent = diapositivas[actual].dataset.nombre;
+  }
+  const parar = () => clearInterval(reloj);
+  const seguir = () => { parar(); if (!reducido) reloj = setInterval(() => mostrar(actual + 1), 6000); };
+  $('#hero-anterior').addEventListener('click', () => { mostrar(actual - 1); seguir(); });
+  $('#hero-siguiente').addEventListener('click', () => { mostrar(actual + 1); seguir(); });
+  hero.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && parar());
+  hero.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && seguir());
+  hero.addEventListener('focusin', parar);
+  document.addEventListener('visibilitychange', () => (document.hidden ? parar() : seguir()));
+  // Deslizar con el dedo en celular
+  let inicioX = null;
+  hero.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', (e) => {
+    if (inicioX === null) return;
+    const dx = e.changedTouches[0].clientX - inicioX;
+    inicioX = null;
+    if (Math.abs(dx) > 45) { mostrar(actual + (dx < 0 ? 1 : -1)); seguir(); }
+  });
+  mostrar(0);
+  seguir();
+
+  // Llavero NFC: color, cantidad, logotipo y vista 360°
+  const COLORES_NFC = [
+    { id: 'borgona', nombre: 'Borgoña', muestra: '#700528' },
+    { id: 'negro', nombre: 'Negro', muestra: '#1f1d1d' },
+    { id: 'arena', nombre: 'Arena', muestra: '#d4bfa3' },
+    { id: 'crema', nombre: 'Crema', muestra: '#f1e9db' },
+  ];
+  const nfc = { color: COLORES_NFC[0], archivo: '', vista: null };
+  const foto = $('#nfc-imagen');
+  COLORES_NFC.forEach((c, i) => {
+    const l = document.createElement('label');
+    l.className = 'muestra';
+    l.title = c.nombre;
+    const r = document.createElement('input');
+    r.type = 'radio';
+    r.name = 'nfc-color';
+    r.checked = i === 0;
+    r.setAttribute('aria-label', c.nombre);
+    r.addEventListener('change', () => {
+      nfc.color = c;
+      $('#nfc-color').textContent = c.nombre;
+      foto.src = `img/nfc-${c.id}.webp`;
+      foto.alt = `Llavero NFC color ${c.nombre.toLowerCase()} con el logotipo en relieve`;
+      if (nfc.vista) nfc.vista.pintar(c.id);
+    });
+    // Precarga las otras fotos para que el cambio sea inmediato
+    l.addEventListener('pointerenter', () => { new Image().src = `img/nfc-${c.id}.webp`; }, { once: true });
+    const s = document.createElement('span');
+    s.style.setProperty('--c', c.muestra);
+    l.append(r, s);
+    $('#nfc-colores').append(l);
+  });
+  const cantidad = $('#nfc-cantidad');
+  const ajustar = (n) => { cantidad.value = Math.min(9999, Math.max(1, Math.round(n) || 1)); };
+  document.querySelectorAll('.contador button').forEach((b) => b.addEventListener('click', () => ajustar(+cantidad.value + +b.dataset.paso)));
+  cantidad.addEventListener('change', () => ajustar(+cantidad.value));
+  $('#nfc-logo').addEventListener('change', (e) => {
+    nfc.archivo = e.target.files[0]?.name || '';
+    $('#logo-nombre').textContent = nfc.archivo || 'Subir archivo';
+    $('.archivo').classList.toggle('listo', !!nfc.archivo);
+  });
+  $('#nfc').addEventListener('submit', (e) => {
+    e.preventDefault();
+    ajustar(+cantidad.value);
+    abrir([
+      'Hola, Nuvora, quiero cotizar llaveros NFC.',
+      '',
+      `Color: ${nfc.color.nombre.toLowerCase()}.`,
+      `Cantidad: ${cantidad.value}.`,
+      nfc.archivo ? `Logotipo: te lo mando en este chat (${nfc.archivo}).` : 'Logotipo: te lo mando en este chat.',
+    ].join('\n'));
+  });
+  const boton360 = $('#boton-360');
+  boton360.addEventListener('click', async () => {
+    const activo = boton360.getAttribute('aria-pressed') !== 'true';
+    boton360.setAttribute('aria-pressed', activo);
+    try {
+      if (activo && !nfc.vista) {
+        const { iniciarVista } = await import(new URL('js/vista360.js?v=4', document.baseURI).href);
+        nfc.vista = iniciarVista($('#nfc-foto'), nfc.color.id);
+      }
+      nfc.vista?.mostrar(activo);
+      foto.hidden = activo;
+    } catch (error) {
+      console.warn('Sin vista 360°:', error);
+      boton360.setAttribute('aria-pressed', false);
+      boton360.hidden = true;
+      foto.hidden = false;
+    }
   });
 
   // Cotizador

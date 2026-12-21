@@ -122,7 +122,7 @@ async function iniciar() {
       imprimir(l);
     });
     caja.setAttribute('aria-label', `Vista 3D del nombre ${texto.trim() || 'vacío'} con ojitos`);
-    const cs = getComputedStyle(document.querySelector('.portada'));
+    const cs = getComputedStyle(document.querySelector('.nombres'));
     const tono = cs.getPropertyValue('--mesa').trim();
     tonoMesa.set(tono);
     if (!fiesta.lista) { mesa.color.copy(tonoMesa); canto.color.copy(tonoMesa).multiplyScalar(0.75); }

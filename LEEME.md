@@ -4,6 +4,8 @@
 
 ## Dónde se cambia cada cosa
 - **Teléfono, promociones de la portada, colores y fechas:** `js/config.js`
+- **Fotos del carrusel:** `img/hero-*.webp` (1800 × 820, con la pieza a la derecha)
+- **Llavero NFC (colores y vista 360°):** fotos `img/nfc-*.webp`; el modelo 3D está en `js/marca3d.js`
 - **Los 50 nombres de la portada:** `js/nombres.js`
 - **Textos, anuncios y diseños:** `inicio.html` (`index.html` solo redirige). Para agregar un diseño, copia un `<li class="pieza">` completo.
 - **Colores y tamaños:** `css/base.css` (toda la página) y `css/inicio.css` (secciones de inicio)
