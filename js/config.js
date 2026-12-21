@@ -7,6 +7,9 @@ const NUVORA = {
   whatsapp: '5213321542684',
   instagram: 'https://www.instagram.com/nuvora.studio.mx/',
 
+  // Nombre en letras 3D con el que siempre abre la página (máximo 10 letras)
+  palabraInicial: 'NUVORA',
+
   // Muestra en la portada los botones para ver cada temporada.
   // Sirve para presentar la propuesta; ponlo en false al publicar.
   mostrarTemporadas: true,
@@ -18,7 +21,7 @@ const NUVORA = {
       id: 'navidad', nombre: 'Navidad', desde: '11-20', hasta: '12-25',
       titulo: 'Esta Navidad, regala su nombre',
       promo: 'El gorrito va de regalo en nombres de 5 letras o más.',
-      palabra: 'SOFÍA', accesorio: 'gorro',
+      palabra: 'NUVORA', accesorio: 'gorro',
     },
     {
       id: 'reyes', nombre: 'Día de Reyes', desde: '12-26', hasta: '01-06',

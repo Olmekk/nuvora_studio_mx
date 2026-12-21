@@ -44,12 +44,12 @@
 
   const limpiar = (t) => t.toLocaleUpperCase('es-MX').replace(/[^A-ZÑÁÉÍÓÚÜ0-9&! ]/g, '').slice(0, 10);
 
-  function ponerTemporada(t) {
+  function ponerTemporada(t, palabra = t.palabra) {
     estado.temporada = t;
     document.documentElement.dataset.temporada = t.id;
     $('#portada-titulo').textContent = t.titulo;
     $('#portada-promo').textContent = t.promo;
-    nombre.value = estado.texto = t.palabra;
+    nombre.value = estado.texto = palabra;
     document.querySelectorAll('#temporadas button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === t.id));
     avisar();
   }
@@ -103,7 +103,7 @@
     if (estado.temporada.accesorio) lineas.push(`Tema: ${estado.temporada.nombre}.`);
     abrir(lineas.join('\n'));
   });
-  ponerTemporada(activa);
+  ponerTemporada(activa, NUVORA.palabraInicial || activa.palabra);
 
   // Filtros
   $('#filtros').addEventListener('click', (e) => {
