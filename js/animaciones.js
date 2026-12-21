@@ -1,6 +1,7 @@
 /* Activa las animaciones de css/animaciones.css conforme se baja por la página */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
+  const suave = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Separa un título en palabras para que suban una por una
   const separar = (titulo) => {
@@ -42,7 +43,7 @@
   document.querySelectorAll('.colgantes').forEach((c) => enVista.observe(c));
 
   // Los Reyes vuelven a brincar al pasar el cursor o tocarlos
-  document.querySelectorAll('.saltarines').forEach((s) => {
+  if (!suave) document.querySelectorAll('.saltarines').forEach((s) => {
     s.addEventListener('pointerenter', () => s.classList.contains('visto') && s.classList.add('brinca'));
     s.addEventListener('animationend', (e) => { if (e.target === s.lastElementChild) { s.classList.add('quietos'); s.classList.remove('brinca'); } });
   });

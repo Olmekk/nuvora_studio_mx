@@ -5,22 +5,43 @@
   --rebote: cubic-bezier(.34, 1.5, .55, 1);
 }
 
+/* ========== Para todos ========== */
+#portada-promo { transition: opacity .5s .25s; }
+.cambiando #portada-promo { opacity: 0; transition: none; }
+
+/* ---------- Imágenes: se imprimen de abajo hacia arriba ---------- */
+.imprime { position: relative; }
+.imprime img { clip-path: inset(100% -10% 0 -10%); }
+.imprime.visto img { clip-path: inset(-10% -10% 0 -10%); transition: clip-path 1.15s var(--suave) calc(var(--orden, 0) * 110ms); }
+.imprime::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; opacity: 0; pointer-events: none; }
+.imprime.visto::after { animation: capa 1.15s var(--suave) calc(var(--orden, 0) * 110ms) both; }
+@keyframes capa { 0% { bottom: 0; opacity: 0; } 12%, 70% { opacity: .85; } 100% { bottom: 100%; opacity: 0; } }
+
+/* ---------- Botones y enlaces ---------- */
+.boton, .filtros button, .temporadas button { transition: background-color .25s, color .25s, border-color .25s, scale .25s var(--rebote); }
+.boton:active, .filtros button:active, .temporadas button:active { scale: .95; }
+.color span { transition: box-shadow .2s, scale .3s var(--rebote); }
+.color input:checked + span { scale: 1.08; }
+.encabezado { transition: box-shadow .3s; }
+
+/* ---------- Menú en celular ---------- */
+.menu.abierto { animation: abrir .32s var(--suave); }
+@keyframes abrir { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* ========== Versión suave ==========
+   Para quien pide menos movimiento en su equipo: sin balanceo, brincos ni deslizamientos */
+@media (prefers-reduced-motion: reduce) {
+  .palabra > span { display: inline-block; opacity: 0; transition: opacity .6s calc(var(--n) * 55ms); }
+  .palabras.visto .palabra > span { display: inline-block; opacity: 1; }
+}
+
+/* ========== Versión completa ========== */
 @media (prefers-reduced-motion: no-preference) {
 
   /* ---------- Títulos: cada palabra sube desde su renglón ---------- */
   .palabra { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em .05em .2em; margin: -.16em -.05em -.2em; }
   .palabra > span { display: inline-block; transform: translateY(115%); transition: transform .75s var(--suave); transition-delay: calc(var(--n) * 55ms); }
   .visto .palabra > span, .palabras.visto .palabra > span { transform: none; }
-  #portada-promo { transition: opacity .5s .25s; }
-  .cambiando #portada-promo { opacity: 0; transition: none; }
-
-  /* ---------- Imágenes: se imprimen de abajo hacia arriba ---------- */
-  .imprime { position: relative; }
-  .imprime img { clip-path: inset(100% -10% 0 -10%); }
-  .imprime.visto img { clip-path: inset(-10% -10% 0 -10%); transition: clip-path 1.15s var(--suave) calc(var(--orden, 0) * 110ms); }
-  .imprime::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; opacity: 0; pointer-events: none; }
-  .imprime.visto::after { animation: capa 1.15s var(--suave) calc(var(--orden, 0) * 110ms) both; }
-  @keyframes capa { 0% { bottom: 0; opacity: 0; } 12%, 70% { opacity: .85; } 100% { bottom: 100%; opacity: 0; } }
 
   /* ---------- Esferas: se mecen colgadas de su hilo ---------- */
   .colgantes img { transform-origin: var(--x) 0; animation: mecer var(--t) ease-in-out infinite alternate; animation-play-state: paused; }
@@ -35,22 +56,12 @@
   @keyframes brinco { 0%, 100% { transform: none; } 18% { transform: scale(1.04, .94); } 48% { transform: translateY(-9%) scale(.98, 1.03); } 78% { transform: scale(1.03, .96); } }
   @keyframes brinco2 { 0%, 100% { transform: none; } 18% { transform: scale(1.04, .94); } 48% { transform: translateY(-9%) scale(.98, 1.03); } 78% { transform: scale(1.03, .96); } }
 
-  /* ---------- Botones y enlaces ---------- */
-  .boton, .filtros button, .temporadas button { transition: background-color .25s, color .25s, border-color .25s, scale .25s var(--rebote); }
-  .boton:active, .filtros button:active, .temporadas button:active { scale: .95; }
-  .color span { transition: box-shadow .2s, scale .3s var(--rebote); }
-  .color input:checked + span { scale: 1.08; }
-  .encabezado { transition: box-shadow .3s; }
   .logo-marca { transition: rotate .6s var(--rebote); }
   a.logo:hover .logo-marca { rotate: -12deg; }
 
   /* ---------- Mensaje de WhatsApp: late cuando cambia ---------- */
   .mensaje-texto.late { animation: late .35s var(--rebote); }
   @keyframes late { from { scale: .975; } }
-
-  /* ---------- Menú en celular ---------- */
-  .menu.abierto { animation: abrir .32s var(--suave); }
-  @keyframes abrir { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
   /* ---------- Filtros: las piezas viajan a su nuevo lugar ---------- */
   .encabezado { view-transition-name: encabezado; }

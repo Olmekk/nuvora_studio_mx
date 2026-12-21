@@ -4,7 +4,8 @@ import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { cargarFuente, crearLetra, mirar } from './letras3d.js';
 
 const caja = document.querySelector('#cama');
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Versión suave: imprime el nombre, pero sin brincos ni acercamientos
+const suave = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SURTIDO = ['#f7c31c', '#5cbfe6', '#f47a1f', '#22a35a', '#f3a0c6', '#8b5bd0'];
 const SEPARACION = 0.07, ESPACIO = 0.35, SEGUNDOS = 0.6;
 
@@ -97,7 +98,7 @@ async function iniciar() {
         return vieja;
       }
       const l = crearLetra(fuente, c, tono, accesorio);
-      l.userData.avance = quieto ? 1 : 0;
+      l.userData.avance = 0;
       l.userData.nueva = true;
       fila.add(l);
       return l;
@@ -124,10 +125,9 @@ async function iniciar() {
     const cs = getComputedStyle(document.querySelector('.portada'));
     const tono = cs.getPropertyValue('--mesa').trim();
     tonoMesa.set(tono);
-    if (quieto || !fiesta.lista) { mesa.color.copy(tonoMesa); canto.color.copy(tonoMesa).multiplyScalar(0.75); }
+    if (!fiesta.lista) { mesa.color.copy(tonoMesa); canto.color.copy(tonoMesa).multiplyScalar(0.75); }
     fiesta.lista = true;
     fiesta.pendiente = true;
-    if (quieto) { encuadrar(true); pintar(); }
   }
 
   // Muestra la letra hasta la altura impresa; ojos y accesorio salen al final
@@ -183,7 +183,7 @@ async function iniciar() {
     rayo.setFromCamera(donde, camara);
     return letras.find((l) => l && l.userData.avance >= 1 && rayo.intersectObject(l, true).length);
   };
-  caja.addEventListener('click', (e) => { const l = tocada(e); if (l && !quieto) l.userData.salto = 0; });
+  caja.addEventListener('click', (e) => { const l = tocada(e); if (l && !suave) l.userData.salto = 0; });
 
   function brincar(l, dt) {
     const u = l.userData;
@@ -213,13 +213,13 @@ async function iniciar() {
       imprimir(siguiente);
       const p = Math.min(1, u.avance / 0.8);
       const y = (u.yMax - u.yMin) * p + 0.02;
-      boquilla.position.x += (u.x + Math.sin(ahora * 34) * u.ancho * 0.36 - boquilla.position.x) * 0.45;
+      boquilla.position.x += (u.x + (suave ? 0 : Math.sin(ahora * 34) * u.ancho * 0.36) - boquilla.position.x) * 0.45;
       boquilla.position.y += (y - boquilla.position.y) * 0.4;
     } else {
       if (fiesta.pendiente) {
         // Nombre terminado: una ola de brincos
         fiesta.pendiente = false;
-        letras.forEach((l, i) => { if (l) l.userData.salto = -0.4 - i * 0.16; });
+        if (!suave) letras.forEach((l, i) => { if (l) l.userData.salto = -0.4 - i * 0.16; });
       }
       boquilla.position.y += (5 - boquilla.position.y) * 0.05;
     }
@@ -241,7 +241,7 @@ async function iniciar() {
       u.my = (u.my || 0) + (dy - (u.my || 0)) * 0.14;
       mirar(l, u.mx, u.my);
     });
-    encuadrar(false);
+    encuadrar(suave);
     pintar();
   }
 
@@ -249,8 +249,6 @@ async function iniciar() {
   document.addEventListener('nuvora:nombre', (e) => actualizar(e.detail));
   actualizar(window.nuvoraEstado);
   medir();
-  if (!quieto) {
-    // Solo trabaja mientras la portada está a la vista
-    new IntersectionObserver(([v]) => { reloj.getDelta(); render.setAnimationLoop(v.isIntersecting ? cuadro : null); }).observe(caja);
-  }
+  // Solo trabaja mientras la portada está a la vista
+  new IntersectionObserver(([v]) => { reloj.getDelta(); render.setAnimationLoop(v.isIntersecting ? cuadro : null); }).observe(caja);
 }
