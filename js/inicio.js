@@ -236,7 +236,7 @@
     boton360.setAttribute('aria-pressed', activo);
     try {
       if (activo && !nfc.vista) {
-        const { iniciarVista } = await import(new URL('js/vista360.js?v=4', document.baseURI).href);
+        const { iniciarVista } = await import(new URL('js/vista360.js?v=5', document.baseURI).href);
         nfc.vista = iniciarVista($('#nfc-foto'), nfc.color.id);
       }
       nfc.vista?.mostrar(activo);

@@ -53,8 +53,9 @@ export function crearLlaveroNFC(color = 'borgona') {
   const logo = crearLogo(COLORES_NFC[color].logo, 1.05, 0.05);
   logo.position.set(0.02, -0.12, 0.2);
   const argolla = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.045, 16, 90), metal);
-  argolla.rotation.y = Math.PI / 2.3;
-  argolla.position.set(0, 0.74 + 0.5, 0.08);
+  // La parte de abajo de la argolla pasa justo por el centro del agujero
+  argolla.rotation.y = 1.15;
+  argolla.position.set(0, 0.74 + 0.62, 0.08);
   argolla.castShadow = true;
   g.add(cuerpo, logo, argolla);
   g.userData = { cuerpo, logo };
