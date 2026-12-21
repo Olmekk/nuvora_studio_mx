@@ -44,7 +44,26 @@
 
   const limpiar = (t) => t.toLocaleUpperCase('es-MX').replace(/[^A-ZÑÁÉÍÓÚÜ0-9&! ]/g, '').slice(0, 10);
 
-  function ponerTemporada(t, palabra = t.palabra) {
+  const nombres = typeof NOMBRES === 'undefined' ? ['NUVORA'] : NOMBRES;
+
+  // Saca los nombres de una baraja: no se repite ninguno hasta que salgan todos
+  function nombreAlAzar() {
+    let baraja = [], ultimo = '';
+    try { ({ baraja = [], ultimo = '' } = JSON.parse(localStorage.getItem('nuvora-nombres')) || {}); } catch { /* sin memoria: igual sale al azar */ }
+    baraja = Array.isArray(baraja) ? baraja.filter((n) => nombres.includes(n)) : [];
+    if (!baraja.length) {
+      baraja = nombres.length > 1 ? nombres.filter((n) => n !== ultimo) : [...nombres];
+      for (let i = baraja.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [baraja[i], baraja[j]] = [baraja[j], baraja[i]];
+      }
+    }
+    const elegido = baraja.pop();
+    try { localStorage.setItem('nuvora-nombres', JSON.stringify({ baraja, ultimo: elegido })); } catch { /* modo privado */ }
+    return limpiar(elegido);
+  }
+
+  function ponerTemporada(t, palabra = t.palabra || nombreAlAzar()) {
     estado.temporada = t;
     document.documentElement.dataset.temporada = t.id;
     $('#portada-titulo').textContent = t.titulo;
@@ -103,7 +122,7 @@
     if (estado.temporada.accesorio) lineas.push(`Tema: ${estado.temporada.nombre}.`);
     abrir(lineas.join('\n'));
   });
-  ponerTemporada(activa, NUVORA.palabraInicial || activa.palabra);
+  ponerTemporada(activa, nombreAlAzar());
 
   // Filtros
   $('#filtros').addEventListener('click', (e) => {

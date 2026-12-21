@@ -4,6 +4,7 @@
 
 ## Dónde se cambia cada cosa
 - **Teléfono, promociones de la portada, colores y fechas:** `js/config.js`
+- **Los 50 nombres de la portada:** `js/nombres.js`
 - **Textos, anuncios y diseños:** `inicio.html` (`index.html` solo redirige). Para agregar un diseño, copia un `<li class="pieza">` completo.
 - **Colores y tamaños:** `css/base.css` (toda la página) y `css/inicio.css` (secciones de inicio)
 - **Animaciones:** `css/animaciones.css` y `js/animaciones.js`; las de las letras 3D, en `js/portada3d.js`
