@@ -1,0 +1,68 @@
+/* Animaciones de la página.
+   Para quitarlas todas, borra en index.html las líneas de animaciones.css y animaciones.js */
+:root {
+  --suave: cubic-bezier(.22, .8, .25, 1);
+  --rebote: cubic-bezier(.34, 1.5, .55, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- Títulos: cada palabra sube desde su renglón ---------- */
+  .palabra { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em .05em .2em; margin: -.16em -.05em -.2em; }
+  .palabra > span { display: inline-block; transform: translateY(115%); transition: transform .75s var(--suave); transition-delay: calc(var(--n) * 55ms); }
+  .visto .palabra > span, .palabras.visto .palabra > span { transform: none; }
+  #portada-promo { transition: opacity .5s .25s; }
+  .cambiando #portada-promo { opacity: 0; transition: none; }
+
+  /* ---------- Imágenes: se imprimen de abajo hacia arriba ---------- */
+  .imprime { position: relative; }
+  .imprime img { clip-path: inset(100% -10% 0 -10%); }
+  .imprime.visto img { clip-path: inset(-10% -10% 0 -10%); transition: clip-path 1.15s var(--suave) calc(var(--orden, 0) * 110ms); }
+  .imprime::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; opacity: 0; pointer-events: none; }
+  .imprime.visto::after { animation: capa 1.15s var(--suave) calc(var(--orden, 0) * 110ms) both; }
+  @keyframes capa { 0% { bottom: 0; opacity: 0; } 12%, 70% { opacity: .85; } 100% { bottom: 100%; opacity: 0; } }
+
+  /* ---------- Esferas: se mecen colgadas de su hilo ---------- */
+  .colgantes img { transform-origin: var(--x) 0; animation: mecer var(--t) ease-in-out infinite alternate; animation-play-state: paused; }
+  .colgantes.en-vista img { animation-play-state: running; }
+  @keyframes mecer { from { rotate: -1.9deg; } to { rotate: 1.9deg; } }
+
+  /* ---------- Reyes: brincan uno tras otro ---------- */
+  .saltarines img { transform-origin: 50% 72%; }
+  .saltarines.visto img { animation: brinco .7s calc(1s + var(--i) * 130ms) both; }
+  .saltarines.quietos:not(.brinca) img { animation: none; }
+  .saltarines.brinca img { animation: brinco2 .7s calc(var(--i) * 110ms) both; }
+  @keyframes brinco { 0%, 100% { transform: none; } 18% { transform: scale(1.04, .94); } 48% { transform: translateY(-9%) scale(.98, 1.03); } 78% { transform: scale(1.03, .96); } }
+  @keyframes brinco2 { 0%, 100% { transform: none; } 18% { transform: scale(1.04, .94); } 48% { transform: translateY(-9%) scale(.98, 1.03); } 78% { transform: scale(1.03, .96); } }
+
+  /* ---------- Botones y enlaces ---------- */
+  .boton, .filtros button, .temporadas button { transition: background-color .25s, color .25s, border-color .25s, scale .25s var(--rebote); }
+  .boton:active, .filtros button:active, .temporadas button:active { scale: .95; }
+  .color span { transition: box-shadow .2s, scale .3s var(--rebote); }
+  .color input:checked + span { scale: 1.08; }
+  .encabezado { transition: box-shadow .3s; }
+  .logo-marca { transition: rotate .6s var(--rebote); }
+  a.logo:hover .logo-marca { rotate: -12deg; }
+
+  /* ---------- Mensaje de WhatsApp: late cuando cambia ---------- */
+  .mensaje-texto.late { animation: late .35s var(--rebote); }
+  @keyframes late { from { scale: .975; } }
+
+  /* ---------- Menú en celular ---------- */
+  .menu.abierto { animation: abrir .32s var(--suave); }
+  @keyframes abrir { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+  /* ---------- Filtros: las piezas viajan a su nuevo lugar ---------- */
+  .encabezado { view-transition-name: encabezado; }
+  ::view-transition-group(encabezado) { z-index: 1; }
+  ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.22, .8, .25, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Solo con cursor: la pieza se levanta de la mesa */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pieza-foto img { transition: scale .5s var(--suave), rotate .5s var(--suave), clip-path 1.15s var(--suave) calc(var(--orden, 0) * 110ms) !important; }
+  .pieza:hover .pieza-foto img { scale: 1.07; rotate: -2.5deg; }
+}
+
+.encabezado.despegado { box-shadow: 0 1px 0 var(--linea); }

@@ -56,9 +56,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pie { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem 3rem; padding: 3rem var(--orilla); background: var(--guinda); color: #fff; }
 .pie .logo { color: #fff; }
 .pie nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
-.pie nav a { padding: .4rem 0; text-underline-offset: .3em; }
+.pie nav a { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
+.pie nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.pie nav img { width: 1.75rem; height: 1.75rem; }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .encabezado { gap: .5rem; }
   #boton-menu { display: inline-flex; align-items: center; min-height: 2.75rem; margin-left: auto; padding: 0 .9rem; border: 0; background: none; font-weight: 600; cursor: pointer; }
   .encabezado .boton { min-height: 2.75rem; padding: .5rem 1rem; }

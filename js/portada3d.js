@@ -1,5 +1,5 @@
 /* Escena 3D de la portada: imprime el nombre capa por capa */
-import * as THREE from 'three';
+import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { cargarFuente, crearLetra, mirar } from './letras3d.js';
 
@@ -8,10 +8,10 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SURTIDO = ['#f7c31c', '#5cbfe6', '#f47a1f', '#22a35a', '#f3a0c6', '#8b5bd0'];
 const SEPARACION = 0.07, ESPACIO = 0.35, SEGUNDOS = 0.6;
 
-try { await iniciar(); } catch (error) {
+iniciar().catch((error) => {
   console.warn('Portada sin 3D:', error);
   caja.innerHTML = '<img src="img/letras.webp" alt="">';
-}
+});
 
 async function iniciar() {
   const fuente = await cargarFuente();
@@ -73,6 +73,9 @@ async function iniciar() {
   escena.add(fila);
   let letras = [], accesorio = null, largo = 1, cima = 1, distancia = 0;
 
+  const tonoMesa = new THREE.Color();
+  const fiesta = { lista: false, pendiente: true };
+
   const soltar = (l) => {
     fila.remove(l);
     // Las geometrías de cada letra se guardan para volver a usarlas
@@ -120,8 +123,10 @@ async function iniciar() {
     caja.setAttribute('aria-label', `Vista 3D del nombre ${texto.trim() || 'vacío'} con ojitos`);
     const cs = getComputedStyle(document.querySelector('.portada'));
     const tono = cs.getPropertyValue('--mesa').trim();
-    mesa.color.set(tono);
-    canto.color.set(tono).multiplyScalar(0.75);
+    tonoMesa.set(tono);
+    if (quieto || !fiesta.lista) { mesa.color.copy(tonoMesa); canto.color.copy(tonoMesa).multiplyScalar(0.75); }
+    fiesta.lista = true;
+    fiesta.pendiente = true;
     if (quieto) { encuadrar(true); pintar(); }
   }
 
@@ -170,10 +175,37 @@ async function iniciar() {
     mirada.usada = ahora;
   }, { passive: true });
 
+  // Al tocar una letra, brinca
+  const rayo = new THREE.Raycaster(), donde = new THREE.Vector2();
+  const tocada = (e) => {
+    const r = caja.getBoundingClientRect();
+    donde.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
+    rayo.setFromCamera(donde, camara);
+    return letras.find((l) => l && l.userData.avance >= 1 && rayo.intersectObject(l, true).length);
+  };
+  caja.addEventListener('click', (e) => { const l = tocada(e); if (l && !quieto) l.userData.salto = 0; });
+
+  function brincar(l, dt) {
+    const u = l.userData;
+    if (u.salto === undefined) return;
+    u.salto += dt / 0.62;
+    if (u.salto < 0) return;
+    if (u.salto >= 1) { u.salto = undefined; l.position.y = 0; l.scale.set(1, 1, 1); return; }
+    // Se agacha, salta y se aplasta un poco al caer
+    const s = u.salto, aire = Math.min(1, Math.max(0, (s - 0.18) / 0.6));
+    l.position.y = Math.sin(aire * Math.PI) * 0.24;
+    const y = s < 0.18 ? 1 - 0.1 * Math.sin((s / 0.18) * Math.PI / 2)
+      : s < 0.78 ? 0.9 + 0.14 * Math.min(1, aire * 3) - 0.04 * aire
+        : 1 - 0.07 * Math.sin(((s - 0.78) / 0.22) * Math.PI);
+    l.scale.set(1 + (1 - y) * 0.5, y, 1);
+  }
+
   const reloj = new THREE.Clock();
   function cuadro() {
     const dt = Math.min(reloj.getDelta(), 0.05);
     ahora += dt;
+    mesa.color.lerp(tonoMesa, 0.1);
+    canto.color.copy(mesa.color).multiplyScalar(0.75);
     const siguiente = letras.find((l) => l && l.userData.avance < 1);
     if (siguiente) {
       const u = siguiente.userData;
@@ -184,6 +216,11 @@ async function iniciar() {
       boquilla.position.x += (u.x + Math.sin(ahora * 34) * u.ancho * 0.36 - boquilla.position.x) * 0.45;
       boquilla.position.y += (y - boquilla.position.y) * 0.4;
     } else {
+      if (fiesta.pendiente) {
+        // Nombre terminado: una ola de brincos
+        fiesta.pendiente = false;
+        letras.forEach((l, i) => { if (l) l.userData.salto = -0.4 - i * 0.16; });
+      }
       boquilla.position.y += (5 - boquilla.position.y) * 0.05;
     }
     boquilla.visible = boquilla.position.y < 4.5;
@@ -193,6 +230,7 @@ async function iniciar() {
       if (!l) return;
       const u = l.userData;
       l.position.x += (u.x - l.position.x) * 0.15;
+      brincar(l, dt);
       let dx = azar.x, dy = azar.y;
       if (conCursor) {
         punto.set(l.position.x, 0.5, 0.3).project(camara);

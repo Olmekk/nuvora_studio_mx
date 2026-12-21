@@ -103,8 +103,15 @@
   $('#filtros').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    document.querySelectorAll('#filtros button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('.pieza').forEach((p) => { p.hidden = !!b.dataset.filtro && !p.dataset.tipo.split(' ').includes(b.dataset.filtro); });
+    const filtrar = () => {
+      document.querySelectorAll('#filtros button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      document.querySelectorAll('.pieza').forEach((p) => { p.hidden = !!b.dataset.filtro && !p.dataset.tipo.split(' ').includes(b.dataset.filtro); });
+    };
+    // En navegadores recientes las piezas se deslizan a su nuevo lugar
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { filtrar(); return; }
+    const piezas = document.querySelectorAll('.pieza');
+    piezas.forEach((p, i) => { p.style.viewTransitionName = `pieza-${i}`; });
+    document.startViewTransition(filtrar).finished.finally(() => piezas.forEach((p) => { p.style.viewTransitionName = ''; }));
   });
 
   // Cotizador

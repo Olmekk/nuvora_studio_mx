@@ -2,7 +2,7 @@ import {
 	FileLoader,
 	Loader,
 	ShapePath
-} from 'three';
+} from './three.module.min.js';
 
 /**
  * A loader for loading fonts.

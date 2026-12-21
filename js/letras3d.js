@@ -1,6 +1,6 @@
 /* Construye las letras con ojitos en 3D.
    No necesitas tocar este archivo para cambiar textos o promociones: eso está en config.js */
-import * as THREE from 'three';
+import * as THREE from './vendor/three.module.min.js';
 import { Font } from './vendor/FontLoader.js';
 
 export const TAM = 1;

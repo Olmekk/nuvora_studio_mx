@@ -7,13 +7,17 @@
   <meta name="description" content="Letras con ojitos, llaveros con nombre, recuerdos y piezas sobre pedido, impresas en 3D en Guadalajara. Mayoreo y menudeo. Cotiza por WhatsApp.">
   <meta property="og:title" content="Nuvora | Impresión 3D en Guadalajara">
   <meta property="og:description" content="Letras con ojitos, llaveros con nombre, recuerdos y piezas sobre pedido. Cotiza por WhatsApp.">
-  <!-- Al publicar, pon aquí la dirección completa: https://tu-dominio/img/compartir.jpg -->
-  <meta property="og:image" content="img/compartir.jpg">
+  <!-- Cuando tengas dominio propio, cambia estas dos direcciones -->
+  <meta property="og:url" content="https://olmekk.github.io/nuvora_studio_mx/">
+  <meta property="og:image" content="https://olmekk.github.io/nuvora_studio_mx/img/compartir.jpg">
+  <!-- Propuesta: evita que Google la muestre. Borra esta línea al lanzar la página oficial -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="img/icono.svg">
   <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/inicio.css">
-  <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+  <link rel="stylesheet" href="css/animaciones.css">
 </head>
 <body>
   <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -58,28 +62,36 @@
       <h2>Promociones de temporada</h2>
       <div class="anuncios">
         <article class="anuncio anuncio-esferas" data-hasta="2026-12-25">
-          <img src="img/promo-esferas.webp" alt="Tres esferas de Navidad con los nombres Ana, Diego y Lupita" width="1300" height="1127">
-          <div>
+          <div class="anuncio-foto capas colgantes" role="img" aria-label="Tres esferas de Navidad con los nombres Ana, Diego y Lupita">
+            <img src="img/promo-esfera1.webp" alt="" width="1100" height="953" style="--x:16.2%;--t:3.1s">
+            <img src="img/promo-esfera2.webp" alt="" width="1100" height="953" style="--x:50.9%;--t:3.8s">
+            <img src="img/promo-esfera3.webp" alt="" width="1100" height="953" style="--x:83.8%;--t:2.7s">
+          </div>
+          <div class="anuncio-texto">
             <h3>Una esfera para cada quien</h3>
             <p>Lleva 4 esferas con nombre y la quinta va por nuestra cuenta.</p>
             <a class="boton" data-whatsapp="Hola, Nuvora. Quiero la promoción de esferas con nombre: 4 y la quinta de regalo." href="#cotizar">Pedir esferas</a>
           </div>
         </article>
         <article class="anuncio anuncio-reyes" data-hasta="2027-01-06">
-          <div>
+          <div class="anuncio-texto">
             <h3>Ya vienen los Reyes</h3>
             <p>Letras con corona para poner junto al zapato.</p>
             <a class="boton" data-whatsapp="Hola, Nuvora. Quiero letras con corona para Día de Reyes." href="#cotizar">Apartar las mías</a>
           </div>
-          <img src="img/promo-reyes.webp" alt="Letras M, G y B con ojos saltones y coronas doradas" width="1000" height="667" loading="lazy">
+          <div class="anuncio-foto capas saltarines" role="img" aria-label="Letras M, G y B con ojos saltones y coronas doradas">
+            <img src="img/promo-rey1.webp" alt="" width="900" height="600" loading="lazy" style="--i:0">
+            <img src="img/promo-rey2.webp" alt="" width="900" height="600" loading="lazy" style="--i:1">
+            <img src="img/promo-rey3.webp" alt="" width="900" height="600" loading="lazy" style="--i:2">
+          </div>
         </article>
         <article class="anuncio anuncio-recuerdos">
-          <div>
+          <div class="anuncio-texto">
             <h3>Recuerdos que sí se quedan</h3>
             <p>Bodas, bautizos y XV años. La muestra va gratis desde 30 piezas.</p>
             <a class="boton" data-whatsapp="Hola, Nuvora. Quiero cotizar recuerdos para un evento." href="#cotizar">Cotizar mi evento</a>
           </div>
-          <img src="img/promo-recuerdos.webp" alt="Llaveros blancos de corazón con las iniciales A y M" width="1000" height="917" loading="lazy">
+          <div class="anuncio-foto"><img src="img/promo-recuerdos.webp" alt="Llaveros blancos de corazón con las iniciales A y M" width="1000" height="917" loading="lazy"></div>
         </article>
       </div>
     </section>
@@ -153,7 +165,7 @@
         <p>Llaveros con tu marca, playeras para el equipo completo o recuerdos para todos tus invitados. Dinos cuántas piezas necesitas y te damos precio de mayoreo.</p>
         <a class="boton boton-guinda" data-whatsapp="Hola, Nuvora. Quiero cotizar un pedido de mayoreo." href="#cotizar">Cotizar mayoreo</a>
       </div>
-      <img src="img/mayoreo.webp" alt="Filas de llaveros de vasito de café con distintas marcas" width="1600" height="978" loading="lazy">
+      <div class="mayoreo-foto"><img src="img/mayoreo.webp" alt="Filas de llaveros de vasito de café con distintas marcas" width="1600" height="978" loading="lazy"></div>
     </section>
 
     <section class="seccion pedido" id="cotizar">
@@ -206,13 +218,14 @@
     <span class="logo"><svg class="logo-marca" viewBox="295 130 655 705" aria-hidden="true"><path d="M657 138 660 432C690 448 715 475 737 503L863 678 645 748C690 716 730 680 754 640L652 503 648 560C646 595 645 620 638 645L614 704 553 826 597 522 574 490C582 466 596 444 618 429L603 333 588 320Z"/><path d="M593 371 546 382C532 387 526 396 518 410 490 470 468 530 432 585 408 622 365 658 304 691L549 678 553 628H475C503 594 522 560 540 518Z"/><path d="M682 305 940 247 757 440 756 496 702 432 779 334 682 339Z"/></svg><svg class="logo-texto" viewBox="112 852 1070 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="18"><path d="M127 939V869L233 929V859"/><path d="M311 860V902Q311 930 339 930H384Q412 930 412 902V860"/><path d="M478 860 538 930 598 860" stroke-linejoin="round"/><rect x="666" y="869" width="124" height="61" rx="29"/><path d="M858 869H956Q979 869 979 886T956 903H914L984 934"/><path d="M868 888V939"/><path d="M1048 939 1111 869 1174 939" stroke-linejoin="round"/></g></svg></span>
     <p>Impresión 3D y diseño personalizado. Guadalajara, Jalisco.</p>
     <nav aria-label="Contacto">
-      <a data-whatsapp="Hola, Nuvora. Vi su página y quiero hacer un pedido." href="#cotizar">WhatsApp 33 2154 2684</a>
-      <a data-instagram href="https://www.instagram.com/nuvora.studio.mx/" target="_blank" rel="noopener">Instagram @nuvora.studio.mx</a>
+      <a data-whatsapp="Hola, Nuvora. Vi su página y quiero hacer un pedido." href="#cotizar"><img src="img/icono-whatsapp.png" alt="WhatsApp" width="28" height="28">33 2154 2684</a>
+      <a data-instagram href="https://www.instagram.com/nuvora.studio.mx/" target="_blank" rel="noopener"><img src="img/icono-instagram.png" alt="Instagram" width="28" height="28">@nuvora.studio.mx</a>
     </nav>
   </footer>
 
   <script src="js/config.js"></script>
   <script src="js/inicio.js"></script>
+  <script src="js/animaciones.js"></script>
   <script type="module" src="js/portada3d.js"></script>
 </body>
 </html>
