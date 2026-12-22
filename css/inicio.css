@@ -106,14 +106,14 @@ label.archivo:hover, #nfc-logo:focus-visible + * { border-color: var(--borgona);
 .anuncio p { margin: .8rem 0 1.4rem; max-width: 26em; }
 .anuncio-esferas { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; background: var(--borgona); color: var(--blanco-calido); }
 .anuncio-esferas h3 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
-.anuncio-reyes { background: var(--arena); }
 .anuncio-recuerdos { background: var(--beige); }
 .capas { display: grid; overflow: hidden; }
 .capas img { grid-area: 1 / 1; width: 100%; }
-.anuncio-esferas .capas { mask-image: linear-gradient(to left, transparent, #000 12%); }
-.anuncio-esferas .capas img { mask-image: linear-gradient(to top, transparent, #000 9%); }
-.anuncio-reyes .anuncio-foto, .anuncio-recuerdos .anuncio-foto { margin-top: auto; }
-.anuncio-reyes img, .anuncio-recuerdos img { width: 100%; aspect-ratio: 1.4; object-fit: cover; }
+.anuncio-esferas .anuncio-foto { align-self: stretch; }
+.anuncio-esferas .anuncio-foto img { width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+/* Recuerdos a todo lo ancho: texto a la izquierda y foto a la derecha */
+.anuncio-recuerdos { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.anuncio-recuerdos img { width: 100%; aspect-ratio: 1.4; object-fit: cover; }
 .anuncio-recuerdos img { object-position: 50% 20%; }
 
 /* ---------- Proyectos ---------- */
@@ -172,7 +172,8 @@ label.archivo:hover, #nfc-logo:focus-visible + * { border-color: var(--borgona);
   .temporadas button { flex: none; }
   .anuncios { grid-template-columns: minmax(0, 1fr); }
   .anuncio-esferas { display: flex; }
-  .anuncio-esferas .capas { mask-image: none; }
+  .anuncio-recuerdos { display: flex; }
+  .anuncio-esferas .anuncio-foto img { height: auto; aspect-ratio: 4 / 3; }
   .proyectos, .estudio { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
