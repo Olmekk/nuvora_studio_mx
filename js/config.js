@@ -17,20 +17,20 @@ const NUVORA = {
   temporadas: [
     {
       id: 'navidad', nombre: 'Navidad', desde: '11-20', hasta: '12-25',
-      titulo: 'Esta Navidad, regala su nombre',
+      titulo: 'Esta Navidad, regale su nombre',
       promo: 'El gorrito va de regalo en nombres de 5 letras o más.',
       palabra: '', accesorio: 'gorro',
     },
     {
       id: 'reyes', nombre: 'Día de Reyes', desde: '12-26', hasta: '01-06',
       titulo: 'Los Reyes ya saben cómo se llama',
-      promo: 'Pide dos nombres y las coronas van de regalo.',
+      promo: 'En la compra de dos nombres, las coronas son de regalo.',
       palabra: 'MATEO', accesorio: 'corona',
     },
     {
       id: 'amor', nombre: '14 de febrero', desde: '01-20', hasta: '02-14',
-      titulo: 'Díselo con todas sus letras',
-      promo: 'Pide dos nombres y te regalamos un llavero con sus iniciales.',
+      titulo: 'Dígalo con todas sus letras',
+      promo: 'En la compra de dos nombres, le regalamos un llavero con sus iniciales.',
       palabra: 'AMOR', accesorio: 'corazon',
     },
     {
@@ -42,7 +42,7 @@ const NUVORA = {
     {
       // Se usa cuando no hay ninguna temporada activa
       id: 'siempre', nombre: 'Resto del año', desde: '', hasta: '',
-      titulo: 'Escribe un nombre y míralo en 3D',
+      titulo: 'Escriba un nombre y véalo en 3D',
       promo: 'Letras con ojitos, llaveros y regalos hechos en Guadalajara.',
       palabra: 'NUVORA', accesorio: '',
     },

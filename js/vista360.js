@@ -8,7 +8,7 @@ export function iniciarVista(caja, color) {
   const render = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   render.setPixelRatio(Math.min(devicePixelRatio, 2));
   render.toneMapping = THREE.NeutralToneMapping;
-  render.domElement.setAttribute('aria-label', 'Llavero NFC en 3D. Arrastra para girarlo.');
+  render.domElement.setAttribute('aria-label', 'Llavero NFC en 3D. Arrastre para girarlo.');
   render.domElement.setAttribute('role', 'img');
   caja.prepend(render.domElement);
 

@@ -229,20 +229,20 @@
       '',
       `Color: ${nfc.color.nombre.toLowerCase()}.`,
       `Cantidad: ${cantidad.value}.`,
-      nfc.archivo ? `Logotipo: te lo mando en este chat (${nfc.archivo}).` : 'Logotipo: te lo mando en este chat.',
+      nfc.archivo ? `Logotipo: se lo envío en este chat (${nfc.archivo}).` : 'Logotipo: se lo envío en este chat.',
     ].join('\n'));
     // WhatsApp solo recibe texto desde un enlace: se ofrece un segundo paso para mandar el archivo
     if (!nfc.file) return;
     const compartible = navigator.canShare?.({ files: [nfc.file] });
     $('#enviar-logo').hidden = !compartible;
     $('#falta-logo-texto').textContent = compartible
-      ? 'WhatsApp no deja adjuntar archivos desde una página. Toca el botón, elige WhatsApp y el chat de Nuvora.'
-      : 'WhatsApp no deja adjuntar archivos desde una página: arrastra el archivo al chat que se abrió o usa el clip para adjuntarlo.';
+      ? 'WhatsApp no permite adjuntar archivos desde una página web. Toque el botón, elija WhatsApp y el chat de Nuvora.'
+      : 'WhatsApp no permite adjuntar archivos desde una página web. Arrastre el archivo al chat que se abrió o adjúntelo con el clip.';
     $('#falta-logo').hidden = false;
   });
   $('#enviar-logo').addEventListener('click', async () => {
     try {
-      await navigator.share({ files: [nfc.file], title: 'Mi logotipo para Nuvora' });
+      await navigator.share({ files: [nfc.file], title: 'Logotipo para Nuvora' });
       $('#falta-logo').hidden = true;
     } catch { /* la persona cerró la ventana de compartir */ }
   });
@@ -253,7 +253,7 @@
     boton360.setAttribute('aria-pressed', activo);
     try {
       if (activo && !nfc.vista) {
-        const { iniciarVista } = await import(new URL('js/vista360.js?v=8', document.baseURI).href);
+        const { iniciarVista } = await import(new URL('js/vista360.js?v=10', document.baseURI).href);
         nfc.vista = iniciarVista($('#nfc-foto'), nfc.color.id);
       }
       nfc.vista?.mostrar(activo);
