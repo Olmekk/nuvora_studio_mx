@@ -199,12 +199,12 @@
     r.addEventListener('change', () => {
       nfc.color = c;
       $('#nfc-color').textContent = c.nombre;
-      foto.src = `img/nfc-${c.id}.webp`;
+      foto.src = `img/nfc-${c.id}.webp?v=8`;
       foto.alt = `Llavero NFC color ${c.nombre.toLowerCase()} con el logotipo en relieve`;
       if (nfc.vista) nfc.vista.pintar(c.id);
     });
     // Precarga las otras fotos para que el cambio sea inmediato
-    l.addEventListener('pointerenter', () => { new Image().src = `img/nfc-${c.id}.webp`; }, { once: true });
+    l.addEventListener('pointerenter', () => { new Image().src = `img/nfc-${c.id}.webp?v=8`; }, { once: true });
     const s = document.createElement('span');
     s.style.setProperty('--c', c.muestra);
     l.append(r, s);
@@ -253,7 +253,7 @@
     boton360.setAttribute('aria-pressed', activo);
     try {
       if (activo && !nfc.vista) {
-        const { iniciarVista } = await import(new URL('js/vista360.js?v=5', document.baseURI).href);
+        const { iniciarVista } = await import(new URL('js/vista360.js?v=8', document.baseURI).href);
         nfc.vista = iniciarVista($('#nfc-foto'), nfc.color.id);
       }
       nfc.vista?.mostrar(activo);
