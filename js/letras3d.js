@@ -14,7 +14,7 @@ export async function cargarFuente(url = 'fonts/letras3d.json') {
 
 /* Plástico impreso: mate, con las líneas de capa que deja la impresora.
    uCorte oculta todo lo que está arriba de esa altura (sirve para "imprimir"). */
-export function plastico(color, { capas = 46, fuerza = 0.3, eje = 'y', rugosidad = 0.5 } = {}) {
+export function plastico(color, { capas = 72, fuerza = 0.2, eje = 'y', rugosidad = 0.74 } = {}) {
   const material = new THREE.MeshStandardMaterial({ color, roughness: rugosidad, side: THREE.DoubleSide });
   const uCorte = { value: 1e6 };
   material.userData.uCorte = uCorte;
@@ -105,17 +105,18 @@ export function geometriaLetra(fuente, letra) {
   return datos;
 }
 
-const blanco = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.35 });
-const negro = new THREE.MeshStandardMaterial({ color: '#15100f', roughness: 0.25 });
+// Ojos y boca impresos en plástico mate, como las piezas reales
+const blanco = new THREE.MeshStandardMaterial({ color: '#f3f0ea', roughness: 0.62 });
+const negro = new THREE.MeshStandardMaterial({ color: '#1a1716', roughness: 0.55 });
 const discoOjo = new THREE.CylinderGeometry(1, 1.04, 1, 36).rotateX(Math.PI / 2);
 
 export function crearOjo(r) {
   const g = new THREE.Group();
   const base = new THREE.Mesh(discoOjo, blanco);
-  base.scale.set(r, r, 0.06);
+  base.scale.set(r, r, 0.04);
   const pupila = new THREE.Mesh(discoOjo, negro);
-  pupila.scale.set(r * 0.52, r * 0.52, 0.03);
-  pupila.position.z = 0.04;
+  pupila.scale.set(r * 0.52, r * 0.52, 0.012);
+  pupila.position.z = 0.023;
   base.castShadow = true;
   g.add(base, pupila);
   g.userData = { pupila, r };
@@ -208,7 +209,7 @@ export function crearLetra(fuente, letra, color, accesorio) {
   cuerpo.position.set(-cx, -d.caja.min.y, -GROSOR / 2);
   g.add(cuerpo);
   const cara = new THREE.Group();
-  const frente = GROSOR + 0.07;
+  const frente = GROSOR + 0.06;
   const ojos = [-1, 1].map((lado) => {
     const o = crearOjo(d.ojos.r);
     o.position.set(d.ojos.x + lado * d.ojos.sep, d.ojos.y, frente);

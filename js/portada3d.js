@@ -19,7 +19,7 @@ async function iniciar() {
   const render = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   render.setPixelRatio(Math.min(devicePixelRatio, 2));
   render.toneMapping = THREE.NeutralToneMapping;
-  render.toneMappingExposure = 1.05;
+  render.toneMappingExposure = 1;
   render.shadowMap.enabled = true;
   render.shadowMap.type = THREE.PCFSoftShadowMap;
   caja.append(render.domElement);
@@ -27,17 +27,17 @@ async function iniciar() {
   const escena = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(render);
   escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  escena.environmentIntensity = 0.62;
+  escena.environmentIntensity = 0.5;
   const camara = new THREE.PerspectiveCamera(24, 1, 0.1, 60);
 
-  const sol = new THREE.DirectionalLight('#ffffff', 2.3);
+  const sol = new THREE.DirectionalLight('#fff1df', 2.2);
   sol.position.set(-3.5, 6, 5);
   sol.castShadow = true;
   sol.shadow.mapSize.set(2048, 2048);
   Object.assign(sol.shadow.camera, { left: -6, right: 6, top: 4, bottom: -4, far: 20 });
   sol.shadow.bias = -0.0006;
   sol.shadow.normalBias = 0.02;
-  sol.shadow.radius = 5;
+  sol.shadow.radius = 9;
   escena.add(sol);
 
   // Cama de impresión
@@ -45,7 +45,7 @@ async function iniciar() {
   lienzo.width = lienzo.height = 128;
   const x2 = lienzo.getContext('2d');
   x2.fillStyle = '#fff'; x2.fillRect(0, 0, 128, 128);
-  x2.fillStyle = 'rgba(0,0,0,.13)'; x2.fillRect(0, 0, 128, 3); x2.fillRect(0, 0, 3, 128);
+  x2.fillStyle = 'rgba(0,0,0,.07)'; x2.fillRect(0, 0, 128, 3); x2.fillRect(0, 0, 3, 128);
   const cuadros = new THREE.CanvasTexture(lienzo);
   cuadros.wrapS = cuadros.wrapT = THREE.RepeatWrapping;
   cuadros.repeat.set(80, 8);
