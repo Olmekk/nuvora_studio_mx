@@ -15,14 +15,14 @@
 La portada cambia sola según la fecha. Los anuncios con `data-hasta="2026-12-25"` se ocultan después de ese día.
 
 ## Dirección de la propuesta
-https://olmekk.github.io/nuvora_studio_mx/
+https://nuvoragdl.com/
 
 ## Antes del lanzamiento oficial
 - [ ] Confirmar con Nuvora las promociones: son ejemplos inventados
 - [ ] Confirmar qué diseños ofrecen de verdad y cambiar las imágenes por fotos reales
 - [ ] Pedir el logo original en vector (el de aquí se redibujó a partir de la imagen de 150 px)
 - [ ] En `js/config.js`, poner `mostrarTemporadas: false`
-- [ ] En `inicio.html` y en `index.html`, borrar la línea `noindex` y cambiar `og:url` y `og:image` por el dominio propio
+- [ ] En `inicio.html` y en `index.html`, borrar la línea `noindex` (og:url y og:image ya apuntan a nuvoragdl.com)
 
 ## Licencias
 three.js (MIT). Tipografías Anybody, Onest y Bagel Fat One (SIL Open Font License 1.1).
